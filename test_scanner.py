@@ -3,7 +3,7 @@ from scan_engine.tcp_scanner import scan_tcp_range
 
 target = "127.0.0.1"
 start_port = 1
-end_port = 1000
+end_port = 1024
 
 print(f"Scanning {target}...")
 print(f"Ports: {start_port}-{end_port}")

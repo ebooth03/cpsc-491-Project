@@ -494,6 +494,60 @@
         "summary": "Root"
       }
     },
+    "/cves": {
+      "get": {
+        "description": "Search NVD by product name/version; results are not verified scan findings.",
+        "operationId": "lookup_cves_cves_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "software",
+            "required": true,
+            "schema": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Software",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "version",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 50,
+              "title": "Version",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Lookup Cves",
+        "tags": [
+          "cves"
+        ]
+      }
+    },
     "/scans": {
       "get": {
         "operationId": "list_scans_scans_get",

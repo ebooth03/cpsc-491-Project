@@ -1,3 +1,4 @@
+from collections.abc import Callable
 
 import socket
 
@@ -34,7 +35,9 @@ def scan_tcp_range(
     target: str,
     start_port: int,
     end_port: int,
-    timeout: float = 0.5
+    timeout: float = 0.5,
+    *,
+    progress_callback: Callable[[int | None, int, str], None] | None = None,
 ) -> list[int]:
     """
     Scan a validated TCP port range.
@@ -51,6 +54,9 @@ def scan_tcp_range(
     open_ports = []
 
     for port in range(start_port, end_port + 1):
+
+        if progress_callback is not None:
+            progress_callback(port, (port - start_port) * 100 // (end_port - start_port + 1), "Scanning TCP ports")
 
         if scan_tcp_port(target, port, timeout):
             open_ports.append(port)

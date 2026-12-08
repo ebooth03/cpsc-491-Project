@@ -1,3 +1,5 @@
+from collections.abc import Callable
+
 from scan_engine.authorization import require_authorized_target
 from scan_engine.host_discovery import discover_host
 from scan_engine.models import HostResult, ScanResult
@@ -23,6 +25,7 @@ class ScanEngine:
         timeout: float = 0.5,
         *,
         authorization_acknowledged: bool = False,
+        progress_callback: Callable[[int | None, int, str], None] | None = None,
     ) -> ScanResult:
         try:
             # Validate input before performing network operations.
@@ -36,6 +39,9 @@ class ScanEngine:
             require_authorized_target(target, authorization_acknowledged)
 
             # Determine whether the target appears reachable.
+            if progress_callback is not None:
+                progress_callback(None, 0, "Discovering host")
+
             host_state = discover_host(
                 target=target,
                 timeout=timeout,
@@ -62,7 +68,11 @@ class ScanEngine:
                 start_port=start_port,
                 end_port=end_port,
                 timeout=timeout,
+                **({"progress_callback": progress_callback} if progress_callback is not None else {}),
             )
+
+            if progress_callback is not None:
+                progress_callback(None, 99, "Identifying services")
 
             # Identify the likely service for each open port.
             services = [

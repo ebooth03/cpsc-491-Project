@@ -1,440 +1,424 @@
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
-
 
 body {
-    margin: 0;
+  margin: 0;
 
-    font-family: Arial, sans-serif;
+  font-family: Arial, sans-serif;
 
-    background-color: #0f172a;
+  background-color: #0f172a;
 
-    color: #e2e8f0;
+  color: #e2e8f0;
 }
-
 
 .page-container {
-    display: flex;
+  display: flex;
 
-    justify-content: center;
+  justify-content: center;
 
-    padding: 60px 20px;
+  padding: 60px 20px;
 }
-
 
 .scan-card {
-    width: 760px;
+  width: 760px;
 
-    max-width: 100%;
+  max-width: 100%;
 
-    background-color: #1e293b;
+  background-color: #1e293b;
 
-    padding: 30px;
+  padding: 30px;
 
-    border-radius: 10px;
+  border-radius: 10px;
 
-    box-shadow:
-        0 4px 15px
-        rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
-
 
 h1,
 h2,
 h3 {
-    margin-top: 0;
+  margin-top: 0;
 }
-
 
 .subtitle {
-    color: #94a3b8;
+  color: #94a3b8;
 
-    margin-bottom: 30px;
+  margin-bottom: 30px;
 }
-
-
 /* ==================================
    Form
    ================================== */
 
 .form-group {
-    display: flex;
+  display: flex;
 
-    flex-direction: column;
+  flex-direction: column;
 
-    margin-bottom: 20px;
+  margin-bottom: 20px;
 }
-
 
 label {
-    margin-bottom: 8px;
+  margin-bottom: 8px;
 
-    font-weight: bold;
+  font-weight: bold;
 }
-
 
 input,
 select {
-    padding: 12px;
+  padding: 12px;
 
-    border-radius: 6px;
+  border-radius: 6px;
 
-    border:
-        1px solid #475569;
+  border: 1px solid #475569;
 
-    background-color: #0f172a;
+  background-color: #0f172a;
 
-    color: #ffffff;
+  color: #ffffff;
 
-    font-size: 16px;
+  font-size: 16px;
 }
-
 
 input:focus,
 select:focus {
-    outline: none;
+  outline: none;
 
-    border-color: #3b82f6;
+  border-color: #3b82f6;
 }
-
 
 .port-range {
-    display: flex;
+  display: flex;
 
-    align-items: center;
+  align-items: center;
 
-    gap: 12px;
+  gap: 12px;
 }
-
 
 .port-range input {
-    width: 100%;
+  width: 100%;
 }
-
-
 /* ==================================
    Buttons
    ================================== */
 
 .button-group {
-    display: flex;
+  display: flex;
 
-    gap: 10px;
+  gap: 10px;
 
-    margin-top: 25px;
+  margin-top: 25px;
 }
-
 
 button {
-    padding: 12px 20px;
+  padding: 12px 20px;
 
-    border: none;
+  border: none;
 
-    border-radius: 6px;
+  border-radius: 6px;
 
-    font-size: 16px;
+  font-size: 16px;
 
-    cursor: pointer;
+  cursor: pointer;
 }
-
 
 button:disabled {
-    opacity: 0.5;
+  opacity: 0.5;
 
-    cursor: not-allowed;
+  cursor: not-allowed;
 }
-
 
 button:hover:not(:disabled) {
-    opacity: 0.9;
+  opacity: 0.9;
 }
-
 
 #scanButton {
-    background-color: #2563eb;
+  background-color: #2563eb;
 
-    color: white;
+  color: white;
 }
-
 
 #cancelButton {
-    background-color: #475569;
+  background-color: #475569;
 
-    color: white;
+  color: white;
 }
-
-
 /* ==================================
    Messages
    ================================== */
 
 #message {
-    margin-top: 20px;
+  margin-top: 20px;
 
-    font-weight: bold;
+  font-weight: bold;
 }
-
 
 .message-error {
-    color: #ef4444;
+  color: #ef4444;
 }
-
 
 .message-success {
-    color: #22c55e;
+  color: #22c55e;
 }
-
 
 .message-info {
-    color: #94a3b8;
+  color: #94a3b8;
 }
-
-
 /* ==================================
    Progress
    ================================== */
 
 .progress-section {
-    margin-top: 35px;
+  margin-top: 35px;
 
-    padding: 25px;
+  padding: 25px;
 
-    background-color: #0f172a;
+  background-color: #0f172a;
 
-    border:
-        1px solid #334155;
+  border: 1px solid #334155;
 
-    border-radius: 8px;
+  border-radius: 8px;
 }
-
 
 .progress-header {
-    display: flex;
+  display: flex;
 
-    align-items: center;
+  align-items: center;
 
-    justify-content: space-between;
+  justify-content: space-between;
 
-    gap: 20px;
+  gap: 20px;
 }
-
 
 #statusBadge {
-    padding: 6px 12px;
+  padding: 6px 12px;
 
-    border-radius: 20px;
+  border-radius: 20px;
 
-    font-size: 14px;
+  font-size: 14px;
 
-    font-weight: bold;
+  font-weight: bold;
 
-    text-transform: capitalize;
+  text-transform: capitalize;
 }
-
 
 .status-running {
-    background-color: #1d4ed8;
+  background-color: #1d4ed8;
 
-    color: white;
+  color: white;
 }
-
 
 .status-completed {
-    background-color: #15803d;
+  background-color: #15803d;
 
-    color: white;
+  color: white;
 }
-
 
 .status-failed {
-    background-color: #b91c1c;
+  background-color: #b91c1c;
 
-    color: white;
+  color: white;
 }
-
 
 .scan-info {
-    margin-top: 20px;
+  margin-top: 20px;
 }
-
 
 .progress-track {
-    width: 100%;
+  width: 100%;
 
-    height: 18px;
+  height: 18px;
 
-    margin-top: 25px;
+  margin-top: 25px;
 
-    background-color: #334155;
+  background-color: #334155;
 
-    border-radius: 20px;
+  border-radius: 20px;
 
-    overflow: hidden;
+  overflow: hidden;
 }
-
 
 .progress-bar {
-    width: 0%;
+  width: 0%;
 
-    height: 100%;
+  height: 100%;
 
-    background-color: #3b82f6;
+  background-color: #3b82f6;
 
-    border-radius: 20px;
+  border-radius: 20px;
 
-    transition:
-        width 0.4s ease;
+  transition: width 0.4s ease;
 }
-
 
 .progress-number {
-    display: flex;
+  display: flex;
 
-    justify-content: flex-end;
+  justify-content: flex-end;
 
-    margin-top: 8px;
+  margin-top: 8px;
 
-    font-weight: bold;
+  font-weight: bold;
 }
-
 
 .progress-details {
-    display: grid;
+  display: grid;
 
-    grid-template-columns:
-        repeat(2, 1fr);
+  grid-template-columns: repeat(2, 1fr);
 
-    gap: 16px;
+  gap: 16px;
 
-    margin-top: 25px;
+  margin-top: 25px;
 }
-
 
 .progress-details > div {
-    display: flex;
+  display: flex;
 
-    flex-direction: column;
+  flex-direction: column;
 
-    padding: 15px;
+  padding: 15px;
 
-    background-color: #1e293b;
+  background-color: #1e293b;
 
-    border-radius: 6px;
+  border-radius: 6px;
 }
-
 
 .detail-label {
-    margin-bottom: 6px;
+  margin-bottom: 6px;
 
-    color: #94a3b8;
+  color: #94a3b8;
 
-    font-size: 13px;
+  font-size: 13px;
 
-    text-transform: uppercase;
+  text-transform: uppercase;
 }
-
 
 .progress-message {
-    margin-top: 20px;
+  margin-top: 20px;
 
-    color: #94a3b8;
+  color: #94a3b8;
 }
-
-
 /* ==================================
    Results
    ================================== */
 
 .results-section {
-    margin-top: 35px;
+  margin-top: 35px;
 
-    padding: 25px;
+  padding: 25px;
 
-    background-color: #0f172a;
+  background-color: #0f172a;
 
-    border:
-        1px solid #334155;
+  border: 1px solid #334155;
 
-    border-radius: 8px;
+  border-radius: 8px;
 }
-
 
 .result-summary {
-    margin-bottom: 25px;
+  margin-bottom: 25px;
 }
-
 
 .host-result {
-    margin-top: 25px;
+  margin-top: 25px;
 }
-
 
 .table-wrapper {
-    overflow-x: auto;
+  overflow-x: auto;
 }
-
 
 table {
-    width: 100%;
+  width: 100%;
 
-    border-collapse: collapse;
+  border-collapse: collapse;
 
-    margin-top: 15px;
+  margin-top: 15px;
 }
-
 
 th,
 td {
-    padding: 12px;
+  padding: 12px;
 
-    border-bottom:
-        1px solid #334155;
+  border-bottom: 1px solid #334155;
 
-    text-align: left;
+  text-align: left;
 }
-
 
 th {
-    color: #94a3b8;
+  color: #94a3b8;
 
-    font-size: 14px;
+  font-size: 14px;
 }
-
 
 .empty-results {
-    color: #94a3b8;
+  color: #94a3b8;
 }
-
-
 /* ==================================
    Utility
    ================================== */
 
 .hidden {
-    display: none;
+  display: none;
 }
-
-
 /* ==================================
    Small screens
    ================================== */
 
 @media (max-width: 600px) {
+  .progress-details {
+    grid-template-columns: 1fr;
+  }
 
-    .progress-details {
-        grid-template-columns: 1fr;
-    }
+  .port-range {
+    flex-direction: column;
 
-
-    .port-range {
-        flex-direction: column;
-
-        align-items: stretch;
-    }
-
+    align-items: stretch;
+  }
 }
 .status-cancelled {
-    background-color: #475569;
-    color: white;
+  background-color: #475569;
+  color: white;
+}
+/* ==================================
+   Scan History Results Focus
+   ================================== */
+/* Leave space above results when opened from Scan History. */
+#resultsSection {
+  scroll-margin-top: 24px;
+}
+/* Keep the updated results visibly focused for keyboard users. */
+#resultsSection:focus {
+  outline: 2px solid #60a5fa;
+  outline-offset: 4px;
+}
+/* Briefly emphasize results opened from scan history. */
+#resultsSection.results-focus-highlight {
+  animation: results-focus-flash 1.4s ease-out;
+}
+
+/* Scan History Search */
+.history-search {
+  margin-bottom: 16px;
+}
+
+.history-search label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.history-search input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@keyframes results-focus-flash {
+  from {
+    box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.55);
+  }
+
+  to {
+    box-shadow: 0 0 0 0 rgba(96, 165, 250, 0);
+  }
+}
+/* Avoid decorative animation for users requesting reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  #resultsSection.results-focus-highlight {
+    animation: none;
+  }
 }

@@ -11,6 +11,7 @@ status as execution progresses:
 KAN-105 adds concurrency reservation cleanup.
 """
 
+import inspect
 import logging
 import sys
 import time
@@ -199,7 +200,22 @@ def run_scan(
             update={"status": "running"}
         )
 
+        def report_progress(port: int | None, percent: int, message: str) -> None:
+            statuses[scan_id] = ScanStatus(
+                scan_id=scan_id, status="running",
+                progress_percent=min(99, percent),
+                current_host=configuration.target, current_port=port,
+                elapsed_time=round(time.monotonic() - started, 3),
+                message=message, updated_at=_now(),
+            )
+
         try:
+            # Older test doubles and adapters may not support progress callbacks.
+            progress_options = (
+                {"progress_callback": report_progress}
+                if "progress_callback" in inspect.signature(engine.scan).parameters
+                else {}
+            )
             # Preserve the authorization acknowledgment
             # introduced in the latest main branch.
             engine_result = engine.scan(
@@ -213,6 +229,7 @@ def run_scan(
                 start_port=configuration.port_range.start,
                 end_port=configuration.port_range.end,
                 timeout=configuration.timeout,
+                **progress_options,
             )
 
             result = convert_engine_result(
@@ -254,7 +271,7 @@ def run_scan(
             scan_id=scan_id,
             status=result.status,
             progress_percent=(
-                100 if result.status == "completed" else 0
+                100 if result.status == "completed" else statuses[scan_id].progress_percent
             ),
             current_host=configuration.target,
             elapsed_time=round(

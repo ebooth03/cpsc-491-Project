@@ -1,13 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
 
-<head>
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!--
         Content-Security-Policy (defense in depth for Control 4).
@@ -18,342 +14,271 @@
         (a test in tests/payloads.test.cjs fails if they drift apart).
     -->
     <meta
-        http-equiv="Content-Security-Policy"
-        content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src http://127.0.0.1:8000; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
-    >
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src http://127.0.0.1:8000; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
 
     <title>Vulnerability Scanner</title>
 
-    <link
-        rel="stylesheet"
-        href="styles.css"
-    >
-</head>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="nvd.css" />
+  </head>
 
-
-<body>
-
+  <body>
     <div class="page-container">
+      <div class="scan-card">
+        <h1>New Scan</h1>
 
-        <div class="scan-card">
+        <p class="subtitle">Configure a vulnerability scan.</p>
 
-            <h1>New Scan</h1>
+        <form id="scanForm">
+          <div>
+            <label for="scanAccessToken">Scan access token (if required)</label>
+            <input
+              id="scanAccessToken"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              autocapitalize="none"
+            />
+          </div>
 
-            <p class="subtitle">
-                Configure a vulnerability scan.
+          <div class="form-group">
+            <label for="authorizationAcknowledged">
+              <input type="checkbox" id="authorizationAcknowledged" required />
+              I confirm that I have permission to scan this target.
+            </label>
+          </div>
+
+          <!-- Target -->
+          <div class="form-group">
+            <label for="target"> Target IP / Hostname / CIDR </label>
+
+            <input id="target" type="text" placeholder="192.168.1.10" />
+          </div>
+
+          <!-- Port range -->
+          <div class="form-group">
+            <label> Port Range </label>
+
+            <div class="port-range">
+              <input
+                id="startPort"
+                type="number"
+                min="1"
+                max="65535"
+                value="1"
+              />
+
+              <span>to</span>
+
+              <input
+                id="endPort"
+                type="number"
+                min="1"
+                max="65535"
+                value="1024"
+              />
+            </div>
+          </div>
+
+          <!-- Scan depth -->
+          <div class="form-group">
+            <label for="scanDepth"> Scan Intensity </label>
+
+            <select id="scanDepth">
+              <option value="quick">Quick</option>
+
+              <option value="standard" selected>Standard</option>
+
+              <option value="deep">Deep</option>
+            </select>
+          </div>
+
+          <!-- Scan type -->
+          <div class="form-group">
+            <label for="scanType"> Scan Type </label>
+
+            <select id="scanType">
+              <option value="tcp">TCP Scan</option>
+            </select>
+          </div>
+
+          <!-- Timeout -->
+          <div class="form-group">
+            <label for="timeout"> Timeout </label>
+
+            <input id="timeout" type="number" min="1" value="5" />
+          </div>
+
+          <!-- Buttons -->
+          <div class="button-group">
+            <button type="submit" id="scanButton">Start Scan</button>
+
+            <button type="button" id="cancelButton">Cancel</button>
+          </div>
+
+          <div id="message"></div>
+        </form>
+
+        <!-- ========================= -->
+        <!-- Scan Progress -->
+        <!-- ========================= -->
+
+        <section id="progressSection" class="progress-section hidden">
+          <div class="progress-header">
+            <h2>Scan Progress</h2>
+
+            <span id="statusBadge" class="status-running"> Starting </span>
+          </div>
+
+          <div class="scan-info">
+            <p>
+              <strong>Scan ID:</strong>
+              <span id="scanId">-</span>
             </p>
 
+            <p>
+              <strong>Target:</strong>
+              <span id="progressTarget">-</span>
+            </p>
+          </div>
 
-            <form id="scanForm">
-        <div>
-            <label for="scanAccessToken">Scan access token (if required)</label>
-            <input id="scanAccessToken" type="password" autocomplete="off"
-                   spellcheck="false" autocapitalize="none">
-        </div>
+          <div class="progress-track">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
 
-    <div class="form-group">
-        <label for="authorizationAcknowledged">
-            <input type="checkbox" id="authorizationAcknowledged" required>
-            I confirm that I have permission to scan this target.
-        </label>
+          <div class="progress-number">
+            <span id="progressPercent"> 0% </span>
+          </div>
+
+          <div class="progress-details">
+            <div>
+              <span class="detail-label"> Current Host </span>
+
+              <span id="currentHost"> - </span>
+            </div>
+
+            <div>
+              <span class="detail-label"> Current Port </span>
+
+              <span id="currentPort"> - </span>
+            </div>
+
+            <div>
+              <span class="detail-label"> Current Service </span>
+
+              <span id="currentService"> - </span>
+            </div>
+
+            <div>
+              <span class="detail-label"> Elapsed Time </span>
+
+              <span> <span id="elapsedTime">0</span>s </span>
+            </div>
+          </div>
+
+          <div id="progressMessage" class="progress-message">
+            Waiting for scan...
+          </div>
+        </section>
+
+        <!-- ========================= -->
+        <!-- Results -->
+        <!-- ========================= -->
+
+        <section id="resultsSection" class="results-section hidden">
+          <h2>Scan Results</h2>
+
+          <div id="results"></div>
+        </section>
+
+        <!-- ========================= -->
+        <!-- NIST Vulnerability Lookup -->
+        <!-- ========================= -->
+
+        <section
+          id="nvdSection"
+          class="results-section"
+          aria-labelledby="nvdHeading"
+        >
+          <h2 id="nvdHeading">NIST Vulnerability Lookup</h2>
+
+          <p class="subtitle">
+            Search known CVE records by software and version.
+          </p>
+
+          <form id="nvdForm">
+            <div class="form-group">
+              <label for="nvdSoftware">Software Name</label>
+
+              <input
+                id="nvdSoftware"
+                type="text"
+                maxlength="100"
+                required
+                value="Apache HTTP Server"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="nvdVersion">Software Version (optional)</label>
+
+              <input
+                id="nvdVersion"
+                type="text"
+                maxlength="50"
+                value="2.4.49"
+              />
+            </div>
+
+            <button type="submit" id="nvdLookupButton">
+              Search NIST Database
+            </button>
+          </form>
+
+          <p
+            id="nvdStatus"
+            class="nvd-status"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <div id="nvdResults"></div>
+
+          <p class="nvd-disclaimer">
+            CVE search matches are reference data, not confirmed vulnerabilities
+            on the scanned host.
+          </p>
+        </section>
+
+        <!-- ========================= -->
+        <!-- Scan History -->
+        <!-- ========================= -->
+
+        <section id="historySection" class="results-section">
+          <h2>Scan History</h2>
+
+          <!-- Search previous scans by ID or target -->
+          <div class="history-search">
+            <label for="historySearch">Search Scan History</label>
+
+            <input
+              type="search"
+              id="historySearch"
+              placeholder="Search by scan ID or target IP..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div id="scanHistory">
+            <p class="empty-results">No scans yet.</p>
+          </div>
+        </section>
+      </div>
     </div>
-
-
-                <!-- Target -->
-                <div class="form-group">
-
-                    <label for="target">
-                        Target IP / Hostname / CIDR
-                    </label>
-
-                    <input
-                        id="target"
-                        type="text"
-                        placeholder="192.168.1.10"
-                    >
-
-                </div>
-
-
-                <!-- Port range -->
-                <div class="form-group">
-
-                    <label>
-                        Port Range
-                    </label>
-
-                    <div class="port-range">
-
-                        <input
-                            id="startPort"
-                            type="number"
-                            min="1"
-                            max="65535"
-                            value="1"
-                        >
-
-                        <span>to</span>
-
-                        <input
-                            id="endPort"
-                            type="number"
-                            min="1"
-                            max="65535"
-                            value="1024"
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <!-- Scan depth -->
-                <div class="form-group">
-
-                    <label for="scanDepth">
-                        Scan Intensity
-                    </label>
-
-                    <select id="scanDepth">
-
-                        <option value="quick">
-                            Quick
-                        </option>
-
-                        <option
-                            value="standard"
-                            selected
-                        >
-                            Standard
-                        </option>
-
-                        <option value="deep">
-                            Deep
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                <!-- Scan type -->
-                <div class="form-group">
-
-                    <label for="scanType">
-                        Scan Type
-                    </label>
-
-                    <select id="scanType">
-
-                        <option value="tcp">
-                            TCP Scan
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                <!-- Timeout -->
-                <div class="form-group">
-
-                    <label for="timeout">
-                        Timeout
-                    </label>
-
-                    <input
-                        id="timeout"
-                        type="number"
-                        min="1"
-                        value="5"
-                    >
-
-                </div>
-
-
-                <!-- Buttons -->
-                <div class="button-group">
-
-                    <button
-                        type="submit"
-                        id="scanButton"
-                    >
-                        Start Scan
-                    </button>
-
-                    <button
-                        type="button"
-                        id="cancelButton"
-                    >
-                        Cancel
-                    </button>
-
-                </div>
-
-
-                <div id="message"></div>
-
-            </form>
-
-
-            <!-- ========================= -->
-            <!-- Scan Progress -->
-            <!-- ========================= -->
-
-            <section
-                id="progressSection"
-                class="progress-section hidden"
-            >
-
-                <div class="progress-header">
-
-                    <h2>Scan Progress</h2>
-
-                    <span
-                        id="statusBadge"
-                        class="status-running"
-                    >
-                        Starting
-                    </span>
-
-                </div>
-
-
-                <div class="scan-info">
-
-                    <p>
-                        <strong>Scan ID:</strong>
-                        <span id="scanId">-</span>
-                    </p>
-
-                    <p>
-                        <strong>Target:</strong>
-                        <span id="progressTarget">-</span>
-                    </p>
-
-                </div>
-
-
-                <div class="progress-track">
-
-                    <div
-                        id="progressBar"
-                        class="progress-bar"
-                    ></div>
-
-                </div>
-
-
-                <div class="progress-number">
-
-                    <span id="progressPercent">
-                        0%
-                    </span>
-
-                </div>
-
-
-                <div class="progress-details">
-
-                    <div>
-                        <span class="detail-label">
-                            Current Host
-                        </span>
-
-                        <span id="currentHost">
-                            -
-                        </span>
-                    </div>
-
-
-                    <div>
-                        <span class="detail-label">
-                            Current Port
-                        </span>
-
-                        <span id="currentPort">
-                            -
-                        </span>
-                    </div>
-
-
-                    <div>
-                        <span class="detail-label">
-                            Current Service
-                        </span>
-
-                        <span id="currentService">
-                            -
-                        </span>
-                    </div>
-
-
-                    <div>
-                        <span class="detail-label">
-                            Elapsed Time
-                        </span>
-
-                        <span>
-                            <span id="elapsedTime">0</span>s
-                        </span>
-                    </div>
-
-                </div>
-
-
-                <div
-                    id="progressMessage"
-                    class="progress-message"
-                >
-                    Waiting for scan...
-                </div>
-
-            </section>
-
-
-            <!-- ========================= -->
-            <!-- Results -->
-            <!-- ========================= -->
-
-            <section
-                id="resultsSection"
-                class="results-section hidden"
-            >
-
-                <h2>Scan Results</h2>
-
-                <div id="results"></div>
-
-            </section>
-
-
-            <!-- ========================= -->
-            <!-- Scan History -->
-            <!-- ========================= -->
-
-            <section
-                id="historySection"
-                class="results-section"
-            >
-                <h2>Scan History</h2>
-
-                <div id="scanHistory">
-                    <p class="empty-results">
-                        No scans yet.
-                    </p>
-                </div>
-
-            </section>
-
-
-
-        </div>
-
-    </div>
-
 
     <script src="app.js"></script>
-
-</body>
-
+    <script src="nvd.js"></script>
+  </body>
 </html>
