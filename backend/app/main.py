@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config.settings import settings
+from app.routes.cves import router as cves_router
 from app.routes.scans import router as scans_router
 
 
@@ -24,6 +25,7 @@ app.add_middleware(
 
 
 app.include_router(scans_router)
+app.include_router(cves_router)
 
 
 @app.get("/")
